@@ -4,6 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.Configure<GitHubOptions>(builder.Configuration.GetSection("GitHub"));
 builder.Services.AddScoped<IGitHubService, GitHubService>();
@@ -20,9 +21,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/portfolio", (IGitHubService gitHub) => gitHub.GetPortfolio());
-
-app.MapGet("/repositories/search", (IGitHubService gitHub, string? name, string? language, string? userName) =>
-    gitHub.SearchRepositories(name, language, userName));
+app.MapControllers();
 
 app.Run();
