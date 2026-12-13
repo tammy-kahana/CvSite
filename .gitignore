@@ -1,0 +1,8 @@
+# קבצי בנייה
+bin/
+obj/
+
+# הגדרות אישיות של Visual Studio / VS Code
+.vs/
+.vscode/
+*.user

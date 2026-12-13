@@ -1,0 +1,11 @@
+@CvSite.Api_HostAddress = http://localhost:5237
+
+GET {{CvSite.Api_HostAddress}}/portfolio
+Accept: application/json
+
+###
+
+GET {{CvSite.Api_HostAddress}}/repositories/search?name=todo&language=C%23
+Accept: application/json
+
+###
